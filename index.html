@@ -1,147 +1,40 @@
 <!DOCTYPE html>
-<html lang="fr-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L’app s’en vient · Montreal Quest</title>
-<meta name="description" content="L’app Montreal Quest n’est pas encore sortie. On a aussi hâte que toi, et notre bagel encore plus.">
-<meta name="theme-color" content="#fef6eb">
-<meta property="og:title" content="On a aussi hâte que toi">
-<meta property="og:description" content="L’app Montreal Quest s’en vient. En attendant, notre bagel surveille la barre.">
-<meta property="og:image" content="https://app.montrealquest.com/partage.png">
-<meta property="og:url" content="https://app.montrealquest.com/">
-<link rel="icon" href="favicon.png">
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nous aussi, on a hâte | Montreal Quest</title>
+<meta name="description" content="L’app Montreal Quest n’est pas encore sortie. Le cône attend dehors depuis ce matin.">
+<meta name="theme-color" content="#fef6eb"><meta property="og:title" content="Nous aussi, on a hâte"><meta property="og:description" content="On est aussi impatients que toi. Le cône attend dehors depuis ce matin.">
+<meta property="og:image" content="https://app.montrealquest.com/partage.png"><meta property="og:url" content="https://app.montrealquest.com/"><link rel="icon" href="favicon.png">
 <style>
-@font-face{font-family:Fraunces;src:url(fraunces.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:400 600;font-display:swap}
-:root{--fond:#fef6eb;--creme:#fde5c5;--sable:#f4ce9d;--orange:#fe9f4b;--terre:#d57323;--brun:#6b3410}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:var(--fond);color:var(--brun);font:400 18px/1.4 Jost,"Trebuchet MS",sans-serif;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
-header{width:100%;max-width:520px;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:center}
-header img{height:64px;width:auto;display:block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#langue{padding:10px 4px;text-decoration:underline;text-underline-offset:3px;font-size:16px}
-main{width:100%;max-width:520px;padding:4px 20px 28px;text-align:center;margin:auto 0}
-h1{font:700 clamp(29px,8.6vw,42px)/1.08 Fraunces,Georgia,serif;color:var(--terre);margin:6px 0 6px;text-wrap:balance}
-p{margin:0;text-wrap:balance}
-#bagel{display:block;width:100%;padding:0;margin:8px 0 0;border-radius:26px;overflow:hidden}
-#bagel svg{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid var(--brun);outline-offset:3px}
-.barre{position:relative;height:26px;border-radius:13px;background:var(--creme);margin:18px 0 0;overflow:hidden}
-.plein{height:100%;width:0;background:var(--orange);border-radius:13px;transition:width 1.5s cubic-bezier(.4,0,.2,1);position:relative}
-.croc .plein{transition:none;border-radius:13px 0 0 13px}
-.croc .plein:after{content:"";position:absolute;top:0;right:-1px;width:9px;height:100%;background:radial-gradient(circle at 100% 50%,var(--creme) 6px,transparent 6.5px) 0 0/9px 8.7px}
-.infos{display:flex;justify-content:space-between;font-size:15px;margin-top:6px}
-#pct{font-weight:600;font-variant-numeric:tabular-nums}
-#mot{font-weight:500;font-size:20px;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center;margin:10px 0 12px;transition:opacity .25s}
-.appel{display:block;background:var(--terre);color:#fff;text-decoration:none;font-weight:600;font-size:19px;padding:15px 20px;border-radius:32px}
-.appel:hover{background:#bd6119}
-.retour{display:inline-block;margin-top:8px;padding:10px;color:inherit;text-underline-offset:3px;font-size:16px}
-/* Le bagel vit */
-.corps{animation:respire 3s ease-in-out infinite;transform-origin:180px 214px}
-.pied{animation:tape .55s ease-in-out infinite alternate;transform-origin:200px 246px}
-.yeux{animation:cligne 4.6s infinite;transform-origin:180px 112px}
-.pupilles{animation:regarde 7s ease-in-out infinite}
-.sieste{opacity:0}
-.bouche{transform-origin:180px 144px}
-.mange .bouche{animation:machouille .22s ease-in-out 7 alternate}
-.mange .miettes circle{animation:miette 1s ease-out}
-.miettes circle{opacity:0}
-.saute .corps{animation:saute .6s cubic-bezier(.3,0,.3,1)}
-.soleil{animation:soleil 9s ease-in-out infinite alternate}
-@keyframes respire{50%{transform:scale(1.02,.98)}}
-@keyframes tape{to{transform:rotate(-16deg)}}
-@keyframes cligne{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes regarde{0%,30%{transform:translate(-4px,4px)}38%,55%{transform:translate(5px,-1px)}63%,78%{transform:translate(0,-5px)}86%,100%{transform:translate(-4px,4px)}}
-@keyframes machouille{from{transform:scale(1.25,1.3)}to{transform:scale(1.1,.35)}}
-@keyframes miette{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y))}}
-@keyframes saute{0%,100%{transform:none}20%{transform:scale(1.07,.9)}55%{transform:translateY(-20px) scale(.97,1.04)}}
-@keyframes soleil{to{transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-@media(min-width:600px) and (min-height:900px){header img{height:80px}}
-</style>
-</head>
-<body>
-<header><img src="logo.png" alt="Montreal Quest"><button id="langue" type="button" lang="en">English</button></header>
-<main>
-<h1 data-t="titre">On a aussi hâte que toi.</h1>
-<p data-t="intro">L’app n’est pas encore sortie. Notre bagel l’attend à l’arrêt, avec un café.</p>
-<button id="bagel" type="button" aria-label="Toucher le bagel">
-<svg viewBox="0 0 360 272" aria-hidden="true">
-<defs>
-<mask id="croque"><rect x="90" y="60" width="180" height="170" fill="#fff"/><g fill="#000"><circle cx="240" cy="172" r="13"/><circle cx="226" cy="187" r="13"/><circle cx="210" cy="201" r="13"/><circle cx="242" cy="196" r="24"/></g></mask>
-<clipPath id="rond"><circle cx="180" cy="144" r="70"/></clipPath>
-</defs>
-<rect width="360" height="272" fill="#fde5c5"/>
-<circle class="soleil" cx="272" cy="78" r="34" fill="#fff6eb"/>
-<path d="M0 178C50 160 74 112 128 104c46-6 84 44 130 58 40 12 72 8 102 18v92H0z" fill="#f8d8ae"/>
-<path d="M126 106V74M116 83h20" stroke="#e9b878" stroke-width="4" stroke-linecap="round"/>
-<g fill="#f4ce9d"><path d="M0 170h30v60H0zM34 184h26v46H34zM262 172h30v58h-30zM296 150h28v80h-28zM328 178h32v52h-32z"/><path d="M296 150l14-12 14 12z"/></g>
-<g fill="#fde5c5"><path d="M7 180h6v8H7zM18 180h6v8h-6zM7 196h6v8H7zM18 196h6v8h-6zM41 194h5v8h-5zM50 194h5v8h-5zM269 182h6v8h-6zM280 182h6v8h-6zM303 162h5v8h-5zM313 162h5v8h-5zM303 178h5v8h-5zM313 178h5v8h-5zM336 188h6v8h-6zM348 188h6v8h-6z"/></g>
-<rect y="228" width="360" height="44" fill="#eebf86"/>
-<rect y="228" width="360" height="5" fill="#e3ab69"/>
-<!-- arrêt -->
-<path d="M58 70v174" stroke="#6b3410" stroke-width="5" stroke-linecap="round"/>
-<rect x="24" y="34" width="68" height="60" rx="12" fill="#d57323"/>
-<text x="58" y="60" text-anchor="middle" font-family="Jost,sans-serif" font-weight="600" font-size="13" letter-spacing="1" fill="#fff6eb" data-t="arret">ARRÊT</text>
-<text x="58" y="83" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="22" fill="#fff6eb">App</text>
-<!-- cône -->
-<path d="M302 246l13-52h10l13 52z" fill="#fe9f4b"/><path d="M308.500 220h23l3 12h-29z" fill="#fff6eb"/><rect x="292" y="243" width="56" height="9" rx="4" fill="#d57323"/>
-<!-- banc -->
-<path d="M104 216v34M256 216v34" stroke="#6b3410" stroke-width="7" stroke-linecap="round"/>
-<rect x="90" y="208" width="180" height="11" rx="5.500" fill="#a4561b"/>
-<!-- café -->
-<path d="M249 186h18l-3 22h-12z" fill="#fff6eb"/><path d="M250.500 194h15l-1 7h-13z" fill="#d57323"/><rect x="247" y="182" width="22" height="5" rx="2.500" fill="#6b3410"/>
-<!-- jambes -->
-<g fill="none" stroke="#6b3410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M160 210v38h-13"/><g class="pied"><path d="M200 210v38h15"/></g></g>
-<g class="corps">
-<path d="M243 142c14 6 16 24 6 38" fill="none" stroke="#6b3410" stroke-width="6" stroke-linecap="round" id="brasD"/>
-<g mask="url(#croque)">
-<circle cx="180" cy="144" r="70" fill="#dfa05a"/><circle cx="180" cy="142" r="67" fill="#ecbd7f"/>
-<g clip-path="url(#rond)" fill="#fffaf0"><circle cx="238" cy="170" r="20"/><circle cx="224" cy="185" r="20"/><circle cx="208" cy="199" r="20"/></g>
-<g fill="#fff6eb"><ellipse cx="144" cy="90" rx="3" ry="4.600" transform="rotate(40 144 90)"/><ellipse cx="164" cy="82" rx="3" ry="4.600" transform="rotate(-20 164 82)"/><ellipse cx="186" cy="87" rx="3" ry="4.600" transform="rotate(60 186 87)"/><ellipse cx="206" cy="83" rx="3" ry="4.600" transform="rotate(10 206 83)"/><ellipse cx="226" cy="100" rx="3" ry="4.600" transform="rotate(-40 226 100)"/><ellipse cx="237" cy="122" rx="3" ry="4.600" transform="rotate(20 237 122)"/><ellipse cx="232" cy="142" rx="3" ry="4.600" transform="rotate(70 232 142)"/><ellipse cx="123" cy="116" rx="3" ry="4.600" transform="rotate(15 123 116)"/><ellipse cx="124" cy="142" rx="3" ry="4.600" transform="rotate(-50 124 142)"/><ellipse cx="130" cy="166" rx="3" ry="4.600" transform="rotate(30 130 166)"/><ellipse cx="146" cy="184" rx="3" ry="4.600" transform="rotate(-20 146 184)"/><ellipse cx="164" cy="198" rx="3" ry="4.600" transform="rotate(65 164 198)"/><ellipse cx="186" cy="194" rx="3" ry="4.600" transform="rotate(5 186 194)"/><ellipse cx="146" cy="150" rx="3" ry="4.600" transform="rotate(50 146 150)"/></g>
-</g>
-<circle class="bouche" cx="180" cy="150" r="17" fill="#8a4312"/>
-<g class="yeux"><circle cx="156" cy="113" r="15" fill="#fff"/><circle cx="204" cy="113" r="15" fill="#fff"/><g class="pupilles" fill="#3d1c06"><circle cx="156" cy="113" r="7.500"/><circle cx="204" cy="113" r="7.500"/><g fill="#fff"><circle cx="158.500" cy="110" r="2.500"/><circle cx="206.500" cy="110" r="2.500"/></g></g></g>
-<g stroke="#8a4312" stroke-width="4.500" stroke-linecap="round" fill="none"><path d="M144 96q8-7 18-8M216 96q-8-7-18-8"/></g>
-<!-- téléphone -->
-<path d="M118 158c-16 4-20 14-12 22" fill="none" stroke="#6b3410" stroke-width="6" stroke-linecap="round"/>
-<g transform="rotate(-14 104 172)"><rect x="92" y="150" width="25" height="42" rx="5" fill="#6b3410"/><rect x="95" y="154" width="19" height="34" rx="2.500" fill="#fff6eb"/><rect x="98" y="168" width="13" height="5" rx="2.500" fill="#f4ce9d"/><rect x="98" y="168" width="10" height="5" rx="2.500" fill="#d57323"/></g>
-</g>
-<g class="miettes" fill="#fe9f4b"><circle cx="172" cy="158" r="4" style="--x:-44px;--y:36px"/><circle cx="188" cy="158" r="3" style="--x:40px;--y:44px"/><circle cx="180" cy="162" r="3.500" style="--x:6px;--y:52px"/><circle cx="168" cy="152" r="2.500" style="--x:-56px;--y:10px"/><circle cx="194" cy="150" r="3" style="--x:54px;--y:14px"/></g>
-</svg>
-</button>
-<div class="barre" id="barre" aria-hidden="true"><div class="plein" id="plein"></div></div>
-<div class="infos" aria-hidden="true"><span data-t="calcul">Calculé par un bagel</span><span id="pct">0 %</span></div>
-<p id="mot">On attend l’app. On fait semblant d’être calmes.</p>
-<a class="appel" href="https://newsletter.montrealquest.com" data-t="appel">Préviens-moi à la sortie</a>
-<a class="retour" href="https://montrealquest.com" data-t="retour">Revenir aux liens</a>
-</main>
-<script>
-const T={
-fr:{titre:"On a aussi hâte que toi.",intro:"L’app n’est pas encore sortie. Notre bagel l’attend à l’arrêt, avec un café.",arret:"ARRÊT",calcul:"Calculé par un bagel",appel:"Préviens-moi à la sortie",retour:"Revenir aux liens",
-suite:[[23,"On attend l’app. On fait semblant d’être calmes."],[48,"Le bagel a regardé son téléphone 212 fois. Aujourd’hui."],[74,"Un cône orange bloque le chemin. On est bien à Montréal."],[92,"Ça y est presque. Il a arrêté de respirer."],[99,"99 %. Personne ne bouge."],["miam","Il a mangé la barre. On est désolés."],[71,"C’est le stress. Il mange quand il attend."],[88,"On repart. Cette fois, on le surveille."],[99,"99 %. Pose cette barre. Pose-la."],["miam","Il a recommencé."]],
-clic:["Oui, lui aussi il a hâte.","Arrête, il croyait que c’était l’app.","Il dit que son café est froid.","Encore un croc et il ne reste que le trou."]},
-en:{titre:"We can’t wait either.",intro:"The app isn’t out yet. Our bagel is waiting for it at the stop, with a coffee.",arret:"STOP",calcul:"Calculated by a bagel",appel:"Tell me when it’s out",retour:"Back to the links",
-suite:[[23,"Waiting for the app. Pretending to be calm."],[48,"The bagel has checked his phone 212 times. Today."],[74,"An orange cone is in the way. Yes, this is Montreal."],[92,"Almost there. He stopped breathing."],[99,"99%. Nobody move."],["miam","He ate the bar. We’re sorry."],[71,"It’s stress. He eats when he waits."],[88,"Here we go again. We’re watching him this time."],[99,"99%. Put the bar down. Put it down."],["miam","He did it again."]],
-clic:["Yes, he can’t wait either.","Stop, he thought it was the app.","He says his coffee is cold.","One more bite and only the hole is left."]}};
-const $=i=>document.getElementById(i),mot=$("mot"),plein=$("plein"),barre=$("barre"),pct=$("pct"),bagel=$("bagel");
-let L=/^fr/i.test(navigator.language||"fr")?"fr":"en",i=0,c=0,val=0,minuteur,roule;
-try{L=localStorage.getItem("langue")||L}catch(e){}
-const dire=t=>{mot.style.opacity=0;setTimeout(()=>{mot.textContent=t;mot.style.opacity=1},220)};
-const ecrire=v=>{val=v;pct.textContent=v+(L=="fr"?" %":"%")};
-function compter(v){clearInterval(roule);roule=setInterval(()=>{if(val==v)return clearInterval(roule);ecrire(val+(v>val?1:-1))},Math.max(18,1300/Math.max(1,Math.abs(v-val))))}
-function jouer(n){bagel.classList.remove("mange","saute");void bagel.offsetWidth;bagel.classList.add(n);setTimeout(()=>bagel.classList.remove(n),1700)}
-function etape(){const [v,t]=T[L].suite[i];dire(t);
- if(v=="miam"){jouer("mange");barre.classList.add("croc");const s=[84,72,63];s.forEach((x,k)=>setTimeout(()=>{plein.style.width=x+"%";clearInterval(roule);ecrire(x)},k*430))}
- else{barre.classList.remove("croc");void plein.offsetWidth;plein.style.width=v+"%";compter(v)}
- i=(i+1)%T[L].suite.length;minuteur=setTimeout(etape,4300)}
-function langue(){document.documentElement.lang=L=="fr"?"fr-CA":"en-CA";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);
- $("langue").textContent=L=="fr"?"English":"Français";$("langue").lang=L=="fr"?"en":"fr";bagel.setAttribute("aria-label",L=="fr"?"Toucher le bagel":"Tap the bagel");
- document.title=(L=="fr"?"L’app s’en vient":"The app is coming")+" · Montreal Quest"}
-$("langue").onclick=()=>{L=L=="fr"?"en":"fr";try{localStorage.setItem("langue",L)}catch(e){}langue();clearTimeout(minuteur);i=0;etape()};
-bagel.onclick=()=>{clearTimeout(minuteur);jouer("saute");dire(T[L].clic[c++%T[L].clic.length]);minuteur=setTimeout(etape,3300)};
-langue();etape();
-</script>
-</body>
-</html>
+@font-face{font-family:Poppins;src:url(poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-800.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fef6eb;color:#4a2611;font:17px/1.5 Poppins,'Trebuchet MS',sans-serif;min-height:100vh}
+main{max-width:460px;margin:0 auto;padding:18px 18px 40px;text-align:center}
+.logo{display:block;width:84px;height:auto;margin:0 auto 6px}h1{font-size:30px;line-height:1.1;font-weight:800;color:#b4540f;margin:6px 0 8px;text-wrap:balance}p{margin:0 0 14px;text-wrap:balance}#p{min-height:51px;display:grid;place-items:center}#c{transition:opacity .7s}#c.fini{opacity:0}
+.scene{position:relative;width:100%;border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.scene svg,.scene canvas{display:block;width:100%;height:auto}.scene canvas{position:absolute;inset:0;height:100%}
+button,.b{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 22px;min-height:50px;cursor:pointer;background:#b4540f;color:#fff;text-decoration:none;display:inline-block}
+button:focus-visible,.b:focus-visible{outline:3px solid #13312b;outline-offset:3px}
+.barre{position:relative;height:34px;margin:16px 0 8px;border-radius:17px;background:#f6dcc0;overflow:hidden}.barre i{position:absolute;inset:0 auto 0 0;border-radius:17px;background:repeating-linear-gradient(115deg,#f47b20 0 16px,#ff9a45 16px 32px);background-size:35.3px 100%;animation:ray .9s linear infinite}.barre b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#3a1c0a}@keyframes ray{to{background-position:35.3px 0}}#ou{margin:0;font-weight:600;min-height:26px}.pt{font-size:14px;margin:2px 0 0;color:#7a4a28}.deux{display:grid;gap:10px;justify-items:center}.deux .b{min-width:260px}.clair{background:#fff;color:#8a3f0b;box-shadow:inset 0 0 0 2px #b4540f}
+#cone{cursor:pointer;outline-offset:4px}.cn{transform-origin:162px 236px;animation:pat 1.4s ease-in-out infinite alternate}@keyframes pat{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}.jb{animation:jb .35s ease-in-out infinite alternate;transform-origin:162px 236px}@keyframes jb{from{transform:skewX(-5deg)}to{transform:skewX(5deg)}}.yx{animation:yx 5s infinite;transform-origin:162px 150px}@keyframes yx{0%,38%{transform:translateX(0)}42%,58%{transform:translateX(6px)}62%,78%{transform:translateX(-4px)}82%,93%,100%{transform:none}96%{transform:scaleY(.1)}}#cone.saut{animation:st .55s ease-out}@keyframes st{40%{transform:translateY(-34px)}}.fl{fill:#fff;pointer-events:none;animation:fl 6s linear infinite}@keyframes fl{to{transform:translate(14px,350px)}}
+#bul{position:absolute;left:4%;top:5%;max-width:52%;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#fff;font-weight:600;line-height:1.3;opacity:0;transition:opacity .2s;pointer-events:none}#bul.on{opacity:1}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.cn,.jb,.yx,.fl,.barre i,#cone.saut{animation:none}}
+.langue{display:inline-block;margin-top:14px;padding:10px;color:#8a3f0b;font-size:15px}
+</style></head><body><main>
+<img class="logo" src="logo.png" alt="Montreal Quest">
+<h1 id="t"></h1><p id="p"></p><div id="jeu"></div><a class="langue" id="lg"></a>
+</main><script>
+const Q=new URLSearchParams(location.search),en=Q.has('l')?Q.get('l')==='en':!/^fr/i.test(navigator.language||'fr'),$=i=>document.getElementById(i),L=(f,e)=>en?e:f;
+document.documentElement.lang=en?'en-CA':'fr-CA';$('lg').textContent=L('English','Français');$('lg').href='?l='+L('en','fr');$('lg').lang=L('en','fr');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function attente(){
+ const S=[[0,L('On lace nos bottes','Lacing up our boots')],[24,L('On cherche l’autre mitaine','Looking for the other mitten')],[48,L('On déneige l’app','Shovelling out the app')],[70,L('On gratte le pare-brise','Scraping the windshield')],[88,L('Le cône relit tout','The cone is proofreading')],[99,L('Presque. Le cône relit encore.','Almost. The cone is proofreading again.')]],
+ B=en?['Is it ready?','And now?','What about now?','I brought snacks.','My tuque is cold.','I’m not crying, it’s snowing.']:['C’est-tu prêt ?','Et là ?','Et maintenant ?','J’ai apporté un lunch.','Ma tuque a frette.','Je pleure pas, il neige.'];
+ $('t').textContent=L('Nous aussi, on a hâte','We can’t wait either');document.title=$('t').textContent+' | Montreal Quest';$('p').textContent=L('On est aussi impatients que toi. Le cône attend dehors depuis ce matin.','We’re just as impatient as you are. The cone’s been out there since this morning.');
+ const fl=Array.from({length:26},(_,i)=>'<circle class="fl" cx="'+(i*97%400)+'" cy="-8" r="'+(2+i*7%4)+'" style="animation-duration:'+(4+i*13%5)+'s;animation-delay:-'+(i*17%80)/10+'s"/>').join('');
+ $('jeu').innerHTML='<div class="scene" style="touch-action:auto"><svg viewBox="0 0 400 330" role="img" aria-label="'+L('Un cône orange en tuque attend sur un banc, à l’arrêt de l’app','An orange cone in a tuque waits on a bench at the app stop')+'"><rect width="400" height="330" fill="#25365c"/><circle cx="66" cy="58" r="24" fill="#ffe3a3"/><g fill="#1a2747"><path d="M0 250V150h54v-28h62v44h52v-60h70v52h58v-34h50v28h54v98z"/></g><g fill="#ffcb57"><path d="M18 172h14v18H18zM72 142h14v18H72zM72 178h14v18H72zM188 126h14v18h-14zM212 162h14v18h-14zM264 176h14v18h-14zM318 146h14v18h-14z"/></g><path d="M0 262q100-22 200-8t200-6v82H0z" fill="#fff"/><path d="M0 296q120-14 210 0t190-6v40H0z" fill="#dfeaf3"/><path d="M328 90V282" stroke="#5f7384" stroke-width="9" stroke-linecap="round"/><rect x="282" y="66" width="92" height="56" rx="9" fill="#d57323"/><path d="M280 68q2-13 16-10 20-10 38-2 20-6 30 2 12-2 12 10z" fill="#fff"/><text x="328" y="90" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="14" fill="#fef6eb">'+L('ARRÊT','STOP')+'</text><text x="328" y="112" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="'+(en?17:20)+'" fill="#fef6eb">'+L('L’APP','THE APP')+'</text><g fill="#8e5a22"><rect x="70" y="236" width="184" height="15" rx="4"/><rect x="86" y="250" width="13" height="38"/><rect x="226" y="250" width="13" height="38"/></g><path d="M70 238q20-12 46-5 50-9 92 0 30-8 46 5z" fill="#fff"/>'+fl+'<g id="cone" role="button" tabindex="0" aria-label="'+L('Demander au cône','Ask the cone')+'"><g class="cn"><rect x="112" y="222" width="100" height="15" rx="4" fill="#c95e10"/><path d="M148 116h28l24 106h-76z" fill="#f47b20"/><path d="M137.500 163h49l6 27h-61z" fill="#fff"/><g class="jb"><path d="M146 236v26q0 7-14 7M178 236v26q0 7 14 7" stroke="#4a2611" stroke-width="7" fill="none" stroke-linecap="round"/></g><g class="yx"><circle cx="152" cy="150" r="5" fill="#2a1608"/><circle cx="173" cy="150" r="5" fill="#2a1608"/></g><path id="bch" d="M156 175q7 5 14 0" stroke="#2a1608" stroke-width="3.500" fill="none" stroke-linecap="round"/><circle cx="145" cy="168" r="5" fill="#f7a8a0"/><circle cx="181" cy="168" r="5" fill="#f7a8a0"/><path d="M134 122q-2-42 28-42t28 42z" fill="#1747a6"/><rect x="128" y="114" width="68" height="16" rx="8" fill="#fef6eb"/><circle cx="162" cy="76" r="11" fill="#fef6eb"/></g></g></svg><div id="bul"></div></div><div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="'+L('Attente','Waiting')+'"><i></i><b></b></div><p id="ou"></p><p class="pt">'+L('Barre approximative, comme l’heure du bus.','Approximate bar, like the bus schedule.')+'</p><p style="margin-top:20px"><strong>'+L('Viens attendre avec nous, il reste de la place sur le banc.','Come wait with us, there’s room on the bench.')+'</strong></p><div class="deux"><a class="b" href="https://discord.gg/qhaAnY3FsA">'+L('Attendre avec la gang','Wait with the gang')+'</a><a class="b clair" href="https://www.instagram.com/montreal_quest/">'+L('Suivre sur Instagram','Follow on Instagram')+'</a></div>';
+ const br=document.querySelector('.barre'),mt=v=>{br.firstChild.style.width=v+'%';br.lastChild.textContent=Math.round(v)+' %';br.setAttribute('aria-valuenow',Math.round(v));$('ou').textContent=S.filter(s=>s[0]<=v).pop()[1]};let v=0,n=0,rec=0;
+ if(calme)mt(v=99);else{mt(0);const id=setInterval(()=>{if(!br.isConnected)return clearInterval(id);if(rec>0){rec--;return}v=Math.min(99,v+(v<88?.8:.3));mt(v)},60)}
+ const co=$('cone'),dire=()=>{const b=$('bul');b.textContent=B[n++%B.length];b.className='on';co.classList.remove('saut');void co.getBoundingClientRect();co.classList.add('saut');clearTimeout(co.k);co.k=setTimeout(()=>b.className='',2400);if(v>=99&&!calme){v=93;mt(v);$('ou').textContent=L('Bon, on a perdu le fil','Great, we lost our place');rec=22}};co.onclick=dire;co.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dire()}};setTimeout(()=>{if(!n&&co.isConnected)dire()},1800);
+}
+attente();
+</script></body></html>
